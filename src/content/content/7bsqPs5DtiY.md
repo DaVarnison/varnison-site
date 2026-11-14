@@ -1,5 +1,5 @@
 ---
-title: "Varns Jorney Episode 3"
+title: "Varn's Journey Episode 3"
 date: 2026-10-18
 type: video
 youtube: https://www.youtube.com/watch?v=7bsqPs5DtiY

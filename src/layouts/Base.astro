@@ -4,10 +4,11 @@ const { title = 'Varnison', description = 'Varnison: content, projects and tech.
 const SITE = 'https://varnison.com';
 const canonical = new URL(Astro.url.pathname, SITE).href;
 const ogImage = new URL(image, SITE).href;
+const isDefaultImage = image === '/images/og.jpg';
 const sameAs = ['https://www.youtube.com/@VarnisonTV', 'https://www.twitch.tv/varnisonlive', 'https://x.com/VarnisonGaming', 'https://kick.com/varnison'];
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Varnison', description: 'Creator, gamer and aspiring studio founder building games, mods and apps.', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-US' },
-  { '@type': 'Organization', '@id': SITE + '/#org', name: 'Varnison Studios', alternateName: 'Varnison', url: SITE + '/', logo: SITE + '/images/logo-main.png', image: ogImage, sameAs },
+  { '@type': 'Organization', '@id': SITE + '/#org', name: 'Varnison', parentOrganization: { '@type': 'Organization', name: 'Vorbix Studios', url: 'https://vorbixstudios.com/' }, url: SITE + '/', logo: SITE + '/images/logo-main.png', image: ogImage, sameAs },
 ] };
 const path = Astro.url.pathname;
 const nav = [['/', 'Home'], ['/content/', 'Content'], ['/projects/', 'Projects']];
@@ -21,7 +22,7 @@ const nav = [['/', 'Home'], ['/content/', 'Content'], ['/projects/', 'Projects']
 <meta name="theme-color" content="#0a0b1e" />
 <meta property="og:site_name" content="Varnison" /><meta property="og:locale" content="en_US" /><meta property="og:type" content={type} />
 <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Varnison, a hooded purple gamer character relaxing in a chair among the clouds" />
+<meta property="og:image" content={ogImage} />{isDefaultImage && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Varnison, a hooded purple gamer character relaxing in a chair among the clouds" /></>}
 <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} /><meta name="twitter:site" content="@VarnisonGaming" />
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 <link rel="icon" type="image/png" href="/images/favicon.png" />
@@ -37,7 +38,7 @@ const nav = [['/', 'Home'], ['/content/', 'Content'], ['/projects/', 'Projects']
 </header>
 <main><slot /></main>
 <img class="corner" src="/images/v.png" alt="" width="56" height="56" />
-<footer>© 2026 Varnison Studios. All Rights Reserved<br />A Varnagiris Company</footer>
+<footer>© {new Date().getFullYear()} Vorbix Studios. All Rights Reserved<br />Built by <a href="https://vorbixstudios.com" target="_blank" rel="noopener">Vorbix Studios</a> · A Varnagiris Company</footer>
 <style is:global>
 :root{--p:#a78bfa;--cy:#22d3ee;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--glow:0 0 8px #fff,0 0 22px #a78bfa,0 0 40px #7c3aed}
 *{box-sizing:border-box}
@@ -78,6 +79,7 @@ footer{text-align:center;padding:2rem 1rem;color:#a5b4fc;font-size:.85rem;border
 .card .b{padding:.8rem 1rem}
 .card h3{margin:.2rem 0;color:#fff}
 .meta{font-size:.85rem;color:#c4b5fd;font-family:var(--mono)}
+.sortbar[hidden]{display:none}
 .sortbar{display:flex;align-items:center;gap:.6rem;margin:0 0 1rem;font-family:ui-monospace,monospace;color:#c4b5fd;font-size:.85rem}
 .sortbar select{background:#0d0b1a;color:#e9e5ff;border:1px solid rgba(167,139,250,.35);border-radius:8px;padding:.4rem .7rem;font:inherit;cursor:pointer}
 .sortbar select:hover,.sortbar select:focus{border-color:#22d3ee;outline:none;box-shadow:0 0 10px rgba(34,211,238,.3)}

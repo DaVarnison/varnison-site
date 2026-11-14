@@ -21,6 +21,7 @@ const projects = defineCollection({
     date: z.coerce.date(),
     type: z.enum(['mod', 'app', 'code']).default('app'),
     cover: z.string().optional(),
+    url: z.string().optional(),
     downloadable: z.boolean().default(false),
     sample: z.boolean().default(false),
     updates: z.array(z.object({

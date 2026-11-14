@@ -7,7 +7,7 @@ export function thumbOf(e: { data: any }): string | null {
   if (e.data.thumbnail) return e.data.thumbnail;
   if (e.data.type === 'picture' && e.data.image) return e.data.image;
   const id = ytId(e.data.youtube);
-  return id ? `https://img.youtube.com/vi/${id}/maxresdefault.jpg` : null;
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
 }
 export const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 export function currentVersion(p: { data: any }) {
