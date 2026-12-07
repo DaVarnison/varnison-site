@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+// Twitch only allows its player on the domains listed as "parent".
+const channel = 'varnisonlive';
+const parents = ['varnison.com', 'www.varnison.com', 'localhost'].map((p) => `parent=${p}`).join('&');
+---
+<Base title="Watch Live | Varnison" description="Watch Varnison live on Twitch: variety gaming streams, from WoW to Hytale and more.">
+  <h1>Watch Live</h1>
+  <div class="live">
+    <iframe class="embed" src={`https://player.twitch.tv/?channel=${channel}&${parents}&autoplay=true&muted=true`} title="Varnison live on Twitch" allowfullscreen></iframe>
+    <p class="meta">Not live right now? Follow on Twitch to get notified when the stream starts.</p>
+    <p><a class="btn" href={`https://twitch.tv/${channel}`} target="_blank" rel="noopener noreferrer">Open on Twitch</a></p>
+  </div>
+<style>
+.live{max-width:900px;margin:0 auto;text-align:center}
+.live .embed{box-shadow:0 0 22px rgba(167,139,250,.55),0 0 40px rgba(34,211,238,.25);border:1px solid rgba(167,139,250,.3);background:#000}
+</style>
+</Base>

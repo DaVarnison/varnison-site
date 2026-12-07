@@ -11,7 +11,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Organization', '@id': SITE + '/#org', name: 'Varnison', parentOrganization: { '@type': 'Organization', name: 'Vorbix Studios', url: 'https://vorbixstudios.com/' }, url: SITE + '/', logo: SITE + '/images/logo-main.png', image: ogImage, sameAs },
 ] };
 const path = Astro.url.pathname;
-const nav = [['/', 'Home'], ['/content/', 'Content']];
+const nav = [['/', 'Home'], ['/content/', 'Content'], ['/live/', 'Watch Live']];
 ---
 <!doctype html>
 <html lang="en">
