@@ -4,10 +4,10 @@ import Card from '../components/Card.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 const bio = await getEntry('site', 'bio');
 const { Content } = await render(bio!);
-const latest = (await getCollection('content')).map((e) => ({ e, kind: 'content' })).sort((a, b) => +b.e.data.date - +a.e.data.date)[0];
+const latest = (await getCollection('content')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 6);
 ---
-<Base title="Varnison | Creator, Gamer & Aspiring Studio Founder" description="Varnison is a creator and gamer building games, mods and apps. Watch videos and follow the journey to starting a game studio.">
-  <h1 class="sr">Varnison</h1><section class="hero"><div class="htag"><p class="meta">Creator · Gamer · Aspiring studio founder</p><p class="tagline">&gt; building games, mods, apps<span class="cursor">_</span></p></div><img src="/images/hero-chill.webp" alt="Varnison relaxing on the clouds" width="875" height="460" fetchpriority="high" /></section>
+<Base title="Varnison | Creator & Variety Gamer" description="Varnison is a creator and variety gamer. Watch the latest videos and streams, from Hytale to WoW and more.">
+  <h1 class="sr">Varnison</h1><section class="hero"><div class="htag"><p class="meta">Creator · Gamer</p><p class="tagline">&gt; variety gamer<span class="cursor">_</span></p></div><img src="/images/hero-chill.webp" alt="Varnison relaxing on the clouds" width="875" height="460" fetchpriority="high" /></section>
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{position:relative;max-width:760px;margin:0 auto -2px;text-align:center;padding-top:.5rem;z-index:1}
@@ -15,5 +15,5 @@ const latest = (await getCollection('content')).map((e) => ({ e, kind: 'content'
 .htag p{margin:.2rem 0}
 </style>
   <section class="panel"><h2 style="margin-top:0">About me</h2><Content /></section>
-  {latest && <section><h2>Latest</h2><div class="grid" style="grid-template-columns:minmax(260px,420px)"><Card entry={latest.e} kind={latest.kind} /></div></section>}
+  {latest.length > 0 && <section><h2>Latest</h2><div class="grid">{latest.map((e) => <Card entry={e} kind="content" />)}</div><p style="text-align:center;margin-top:1.2rem"><a class="btn" href="/content/">See all videos</a></p></section>}
 </Base>

@@ -7,7 +7,7 @@ const ogImage = new URL(image, SITE).href;
 const isDefaultImage = image === '/images/og.jpg';
 const sameAs = ['https://www.youtube.com/@VarnisonTV', 'https://www.twitch.tv/varnisonlive', 'https://x.com/VarnisonGaming', 'https://kick.com/varnison'];
 const ld = { '@context': 'https://schema.org', '@graph': [
-  { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Varnison', description: 'Creator, gamer and aspiring studio founder building games, mods and apps.', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-US' },
+  { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Varnison', description: 'Creator and variety gamer.', publisher: { '@id': SITE + '/#org' }, inLanguage: 'en-US' },
   { '@type': 'Organization', '@id': SITE + '/#org', name: 'Varnison', parentOrganization: { '@type': 'Organization', name: 'Vorbix Studios', url: 'https://vorbixstudios.com/' }, url: SITE + '/', logo: SITE + '/images/logo-main.png', image: ogImage, sameAs },
 ] };
 const path = Astro.url.pathname;
